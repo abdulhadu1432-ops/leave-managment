@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leave History — LMS</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Poppins', sans-serif; background: #f7f0fb; color: #333; min-height: 100vh; }
+
+  .navbar { background: #fff; border-bottom: 2px solid #e8d5f5; padding: 0 30px; display: flex; align-items: center; justify-content: space-between; height: 58px; position: sticky; top: 0; z-index: 100; }
+  .nav-brand { font-size: 18px; font-weight: 600; color: #7b2d8b; }
+  .nav-brand span { color: #c06dd4; }
+  .nav-links { display: flex; gap: 6px; }
+  .nav-links a { text-decoration: none; padding: 7px 16px; border-radius: 6px; font-size: 13px; color: #666; font-weight: 500; transition: all 0.2s; }
+  .nav-links a:hover { background: #f3e6fa; color: #7b2d8b; }
+  .nav-links a.active { background: #7b2d8b; color: #fff; }
+
+  .page { max-width: 1000px; margin: 36px auto; padding: 0 20px; }
+
+  .top-row { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 20px; }
+  .page-heading { font-size: 20px; font-weight: 600; color: #7b2d8b; }
+  .page-sub { font-size: 13px; color: #999; margin-top: 2px; }
+  .apply-btn { background: #7b2d8b; color: #fff; padding: 8px 18px; border-radius: 7px; text-decoration: none; font-size: 13px; font-weight: 500; }
+  .apply-btn:hover { background: #621f70; }
+
+  /* FILTER BAR */
+  .filter-bar {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    padding: 14px 18px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .filter-bar input {
+    flex: 1;
+    min-width: 180px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    outline: none;
+  }
+  .filter-bar input:focus { border-color: #c06dd4; }
+  .filter-bar select {
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    outline: none;
+    color: #555;
+    cursor: pointer;
+  }
+  .filter-bar select:focus { border-color: #c06dd4; }
+  .result-count { font-size: 12px; color: #aaa; margin-left: auto; }
+
+  /* TABLE */
+  .table-wrap { background: #fff; border-radius: 10px; border: 1px solid #eee; overflow: hidden; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  thead { background: #faf4fd; }
+  th { text-align: left; font-size: 11px; text-transform: uppercase; color: #aaa; padding: 12px 16px; font-weight: 600; letter-spacing: 0.5px; border-bottom: 1px solid #f0e0f8; }
+  td { padding: 12px 16px; border-bottom: 1px solid #faf4fd; color: #444; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: #fdf8ff; }
+
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 11px; font-weight: 500; }
+  .approved { background: #e6f9f2; color: #1e8c5a; }
+  .pending { background: #fff4e0; color: #b36b00; }
+  .rejected { background: #fde8ee; color: #c0204a; }
+
+  .type-tag { display: inline-block; padding: 2px 8px; border-radius: 5px; font-size: 11px; font-weight: 500; }
+  .casual { background: #f3e8fd; color: #7b2d8b; }
+  .sick { background: #fde8f5; color: #c0204a; }
+  .annual { background: #e8f5fd; color: #1a6fa0; }
+
+  .empty-row td { text-align: center; padding: 40px; color: #bbb; }
+
+  .table-footer { padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #f0e0f8; font-size: 12px; color: #aaa; }
+  .pg-btn { background: #fafafa; border: 1px solid #eee; border-radius: 5px; padding: 5px 12px; font-size: 12px; cursor: pointer; color: #888; font-family: 'Poppins', sans-serif; }
+  .pg-btn:hover { border-color: #c06dd4; color: #7b2d8b; }
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-brand">Leave<span>MS</span></div>
+  <div class="nav-links">
+    <a href="index.html">Dashboard</a>
+    <a href="apply.html">Apply Leave</a>
+    <a href="history.html" class="active">Leave History</a>
+    <a href="approval.html">Approvals</a>
+  </div>
+</nav>
+
+<div class="page">
+
+  <div class="top-row">
+    <div>
+      <div class="page-heading">Leave History</div>
+      <div class="page-sub">All leave requests submitted by employees</div>
+    </div>
+    <a href="apply.html" class="apply-btn">+ Apply Leave</a>
+  </div>
+
+  <div class="filter-bar">
+    <input type="text" id="search" placeholder="🔍  Search by name or department..." oninput="render()">
+    <select id="sf" onchange="render()">
+      <option value="">All Status</option>
+      <option>Approved</option>
+      <option>Pending</option>
+      <option>Rejected</option>
+    </select>
+    <select id="tf" onchange="render()">
+      <option value="">All Types</option>
+      <option>Casual</option>
+      <option>Sick</option>
+      <option>Annual</option>
+    </select>
+    <span class="result-count" id="cnt"></span>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Employee Name</th>
+          <th>Department</th>
+          <th>Leave Type</th>
+          <th>From</th>
+          <th>To</th>
+          <th>Days</th>
+          <th>Reason</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    <div class="table-footer">
+      <button class="pg-btn">← Previous</button>
+      <span id="pinfo"></span>
+      <button class="pg-btn">Next →</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const data = [
+  {n:'Ahmed Siddiqui', d:'Engineering', t:'Casual', f:'2025-04-28', to:'2025-04-30', days:3, r:'Personal work', s:'Approved'},
+  {n:'Fatima Malik', d:'HR', t:'Sick', f:'2025-05-01', to:'2025-05-03', days:3, r:'High fever', s:'Pending'},
+  {n:'Usman Raza', d:'Finance', t:'Annual', f:'2025-05-05', to:'2025-05-12', days:8, r:'Family vacation', s:'Pending'},
+  {n:'Zara Khan', d:'Marketing', t:'Casual', f:'2025-04-25', to:'2025-04-25', days:1, r:'Personal errand', s:'Approved'},
+  {n:'Bilal Hassan', d:'Engineering', t:'Sick', f:'2025-04-20', to:'2025-04-22', days:3, r:'Surgery recovery', s:'Rejected'},
+  {n:'Sana Iqbal', d:'Operations', t:'Annual', f:'2025-03-10', to:'2025-03-17', days:8, r:'Umrah', s:'Approved'},
+  {n:'Hamza Sheikh', d:'Finance', t:'Casual', f:'2025-04-15', to:'2025-04-15', days:1, r:'Bank work', s:'Approved'},
+  {n:'Nadia Baig', d:'HR', t:'Sick', f:'2025-03-25', to:'2025-03-27', days:3, r:'Flu', s:'Approved'},
+  {n:'Tariq Mehmood', d:'Engineering', t:'Annual', f:'2025-04-01', to:'2025-04-07', days:7, r:'Wedding', s:'Approved'},
+  {n:'Aisha Farooq', d:'Marketing', t:'Casual', f:'2025-05-06', to:'2025-05-06', days:1, r:'Home emergency', s:'Pending'},
+  {n:'Kamran Ali', d:'Operations', t:'Sick', f:'2025-05-02', to:'2025-05-04', days:3, r:'Back pain', s:'Pending'},
+  {n:'Rabia Noor', d:'Engineering', t:'Casual', f:'2025-04-10', to:'2025-04-11', days:2, r:'Personal', s:'Rejected'},
+];
+
+function fmt(d) { return new Date(d).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}); }
+
+function render() {
+  const s = document.getElementById('search').value.toLowerCase();
+  const sf = document.getElementById('sf').value;
+  const tf = document.getElementById('tf').value;
+  const filtered = data.filter(r =>
+    (!s || r.n.toLowerCase().includes(s) || r.d.toLowerCase().includes(s)) &&
+    (!sf || r.s === sf) && (!tf || r.t === tf)
+  );
+  document.getElementById('cnt').textContent = `${filtered.length} record${filtered.length !== 1 ? 's' : ''}`;
+  document.getElementById('pinfo').textContent = `Showing ${filtered.length} of ${data.length} records`;
+  const tbody = document.getElementById('tbody');
+  if (!filtered.length) {
+    tbody.innerHTML = '<tr class="empty-row"><td colspan="8">No records found.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = filtered.map(r => `<tr>
+    <td>${r.n}</td>
+    <td>${r.d}</td>
+    <td><span class="type-tag ${r.t.toLowerCase()}">${r.t}</span></td>
+    <td>${fmt(r.f)}</td>
+    <td>${fmt(r.to)}</td>
+    <td>${r.days}</td>
+    <td style="color:#999; max-width:130px">${r.r}</td>
+    <td><span class="badge ${r.s.toLowerCase()}">${r.s}</span></td>
+  </tr>`).join('');
+}
+render();
+</script>
+</body>
+</html>

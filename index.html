@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leave Management System</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #f7f0fb;
+    color: #333;
+    min-height: 100vh;
+  }
+
+  /* TOP NAVBAR */
+  .navbar {
+    background: #fff;
+    border-bottom: 2px solid #e8d5f5;
+    padding: 0 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 58px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-brand {
+    font-size: 18px;
+    font-weight: 600;
+    color: #7b2d8b;
+  }
+  .nav-brand span { color: #c06dd4; }
+  .nav-links { display: flex; gap: 6px; }
+  .nav-links a {
+    text-decoration: none;
+    padding: 7px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #666;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+  .nav-links a:hover { background: #f3e6fa; color: #7b2d8b; }
+  .nav-links a.active { background: #7b2d8b; color: #fff; }
+
+  /* PAGE */
+  .page { max-width: 1000px; margin: 36px auto; padding: 0 20px; }
+
+  .welcome-box {
+    background: linear-gradient(120deg, #7b2d8b, #c06dd4);
+    border-radius: 12px;
+    padding: 28px 32px;
+    color: #fff;
+    margin-bottom: 28px;
+  }
+  .welcome-box h1 { font-size: 22px; font-weight: 600; margin-bottom: 4px; }
+  .welcome-box p { font-size: 13px; opacity: 0.85; }
+
+  /* CARDS ROW */
+  .cards-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 30px;
+  }
+  .card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    border: 1px solid #eee;
+    text-align: center;
+  }
+  .card-num {
+    font-size: 34px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .card-label { font-size: 12px; color: #888; }
+  .c1 .card-num { color: #7b2d8b; }
+  .c2 .card-num { color: #e05bb5; }
+  .c3 .card-num { color: #2e9e6b; }
+  .c4 .card-num { color: #e07b2d; }
+
+  /* TWO COLUMN */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+  .section-box {
+    background: #fff;
+    border-radius: 10px;
+    border: 1px solid #eee;
+    padding: 20px;
+  }
+  .section-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #7b2d8b;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #f0e0f8;
+  }
+
+  /* RECENT TABLE */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; color: #999; font-size: 11px; text-transform: uppercase; padding: 0 0 8px; font-weight: 500; border-bottom: 1px solid #f0e0f8; }
+  td { padding: 10px 0; border-bottom: 1px solid #f9f2fc; color: #444; }
+  tr:last-child td { border-bottom: none; }
+
+  .badge {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+  .approved { background: #e6f9f2; color: #1e8c5a; }
+  .pending { background: #fff4e0; color: #b36b00; }
+  .rejected { background: #fde8ee; color: #c0204a; }
+
+  /* QUICK LINKS */
+  .quick-links { display: flex; flex-direction: column; gap: 10px; }
+  .qlink {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    background: #f7f0fb;
+    border-radius: 8px;
+    padding: 12px 14px;
+    color: #444;
+    font-size: 13px;
+    font-weight: 500;
+    border: 1px solid #ecdff5;
+    transition: all 0.2s;
+  }
+  .qlink:hover { background: #ecdff5; color: #7b2d8b; }
+  .qlink .ico { font-size: 18px; }
+  .qlink .arrow { margin-left: auto; color: #ccc; }
+
+  .footer { text-align: center; font-size: 12px; color: #bbb; margin-top: 36px; padding-bottom: 24px; }
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-brand">Leave<span>MS</span></div>
+  <div class="nav-links">
+    <a href="index.html" class="active">Dashboard</a>
+    <a href="apply.html">Apply Leave</a>
+    <a href="history.html">Leave History</a>
+    <a href="approval.html">Approvals</a>
+  </div>
+</nav>
+
+<div class="page">
+
+  <div class="welcome-box">
+    <h1>Welcome to Leave Management System 👋</h1>
+    <p>View leave summary, apply for leave, and manage approvals from here.</p>
+  </div>
+
+  <div class="cards-row">
+    <div class="card c1">
+      <div class="card-num">148</div>
+      <div class="card-label">Total Employees</div>
+    </div>
+    <div class="card c2">
+      <div class="card-num">37</div>
+      <div class="card-label">Leaves Applied</div>
+    </div>
+    <div class="card c3">
+      <div class="card-num">24</div>
+      <div class="card-label">Approved</div>
+    </div>
+    <div class="card c4">
+      <div class="card-num">9</div>
+      <div class="card-label">Pending Approvals</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+
+    <div class="section-box">
+      <div class="section-title">Recent Leave Requests</div>
+      <table>
+        <thead>
+          <tr><th>Employee</th><th>Type</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Ahmed Siddiqui</td><td>Casual</td><td><span class="badge approved">Approved</span></td></tr>
+          <tr><td>Fatima Malik</td><td>Sick</td><td><span class="badge pending">Pending</span></td></tr>
+          <tr><td>Usman Raza</td><td>Annual</td><td><span class="badge pending">Pending</span></td></tr>
+          <tr><td>Zara Khan</td><td>Casual</td><td><span class="badge approved">Approved</span></td></tr>
+          <tr><td>Bilal Hassan</td><td>Sick</td><td><span class="badge rejected">Rejected</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-box">
+      <div class="section-title">Quick Actions</div>
+      <div class="quick-links">
+        <a href="apply.html" class="qlink"><span class="ico">📝</span> Apply for Leave <span class="arrow">→</span></a>
+        <a href="history.html" class="qlink"><span class="ico">📋</span> View Leave History <span class="arrow">→</span></a>
+        <a href="approval.html" class="qlink"><span class="ico">✅</span> Review Approvals <span class="arrow">→</span></a>
+      </div>
+
+      <div style="margin-top:18px; background:#f7f0fb; border-radius:8px; padding:14px;">
+        <div style="font-size:12px; color:#888; margin-bottom:10px; font-weight:500;">LEAVE TYPE SUMMARY</div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <div style="display:flex; justify-content:space-between; font-size:13px;">
+            <span>Casual Leave</span><span style="font-weight:600; color:#7b2d8b;">17</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:13px;">
+            <span>Sick Leave</span><span style="font-weight:600; color:#e05bb5;">11</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:13px;">
+            <span>Annual Leave</span><span style="font-weight:600; color:#2e9e6b;">9</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">Leave Management System — Cloud Computing Assignment (COMP-463)</div>
+</div>
+
+</body>
+</html>
